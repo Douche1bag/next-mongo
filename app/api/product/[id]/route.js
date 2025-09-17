@@ -1,10 +1,10 @@
 import Product from "@/models/Product";
 
 export async function GET(request, { params }) {
-  console.log(params)
-  const id = params._id;
+  console.debug(params)
+  const id = params.id;
   const product = await Product.findById(id).populate("category");
-  console.log({ product });
+  console.debug({ product });
   return Response.json(product);
 }
 
